@@ -1,0 +1,892 @@
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Basketball World Calendar 2026 27",
+  "schemaVersion": 1,
+  "description": "Basketball Scout AI Basketball World Calendar 2026-27 — interactive internal dashboard covering global basketball events, movement windows, professional league calendars, FIBA/international key dates, pro exposure camps, social media activation, and sales outreach from May 2026 through April 2027."
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basketball World Calendar 2026–27 | Basketball Scout AI / The Atlas</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #0B1220;
+  --surface: #131C2F;
+  --surface2: #192338;
+  --surface3: #1E2A42;
+  --border: rgba(0,163,255,0.14);
+  --border2: rgba(0,163,255,0.28);
+  --accent: #00A3FF;
+  --orange: #E8660A;
+  --text: #E4EBF5;
+  --muted: #7A8FA8;
+  --dim: #3D5068;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0B1220;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--text);font-size:14px;line-height:1.5}
+#app{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.header{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px 28px 20px;margin-bottom:16px}
+.header-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.logo-icon{flex-shrink:0;width:40px;height:40px}
+.brand-name{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:3px}
+.page-title{font-size:22px;font-weight:600;color:#fff;line-height:1.2}
+.page-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.header-meta{margin-left:auto;text-align:right;flex-shrink:0}
+.meta-line{font-size:11px;color:var(--muted);line-height:1.8}
+.badge-conf{display:inline-block;padding:2px 8px;background:rgba(0,163,255,0.1);border:1px solid rgba(0,163,255,0.3);border-radius:4px;font-size:10px;color:var(--accent);letter-spacing:1px;margin-top:4px}
+.stats-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-top:1px solid var(--border);padding-top:18px}
+.stat-box{background:var(--surface2);border-radius:6px;padding:10px 12px;text-align:center}
+.stat-num{font-size:20px;font-weight:600;color:var(--accent);line-height:1}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.tab-nav{display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px;margin-bottom:16px;overflow-x:auto}
+.tab-btn{padding:8px 16px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted);background:transparent;border:none;cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab-btn:hover{color:var(--text);background:var(--surface2)}
+.tab-btn.active{background:var(--surface3);color:#fff;border:1px solid var(--border2)}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-size:16px;font-weight:600;color:#fff;padding:14px 0 10px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.section-note{font-size:12px;color:var(--muted);margin-bottom:16px;padding:8px 12px;background:var(--surface);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:20px}
+.event-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.event-card.high{border-left:3px solid #E8400A}
+.event-card.medium{border-left:3px solid #F0A500}
+.event-card.low{border-left:3px solid #3D5068}
+.card-date{font-size:11px;color:var(--accent);font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.card-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px;line-height:1.3}
+.card-league{font-size:11px;color:var(--muted);margin-bottom:8px}
+.card-body{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5}
+.card-angle{font-size:12px;color:var(--text);background:var(--surface2);border-radius:4px;padding:6px 8px;margin-bottom:8px;border-left:2px solid var(--accent)}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:.3px}
+.b-high{background:#E8400A22;color:#FF7A50;border:1px solid #E8400A44}
+.b-med{background:#F0A50022;color:#F0C060;border:1px solid #F0A50044}
+.b-low{background:#3D506844;color:#7A8FA8;border:1px solid #3D506866}
+.b-players{background:#0A3E2C;color:#60D090}
+.b-coaches{background:#0A2E5A;color:#60A8FF}
+.b-agents{background:#35166A;color:#C080FF}
+.b-scouts{background:#4A3000;color:#FFB840}
+.b-fans{background:#1A2030;color:#8899AA}
+.b-social{background:#2A1260;color:#C070FF}
+.b-outreach{background:#4A1A00;color:#FF7030}
+.b-product{background:#001E5A;color:#5090FF}
+.b-event{background:#003820;color:#50C070}
+.b-research{background:#252830;color:#90A0B8}
+.b-orange{background:#4A1E00;color:#FF8040}
+.exec-list{list-style:none;margin-bottom:20px}
+.exec-list li{padding:10px 0 10px 20px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text);line-height:1.6;position:relative}
+.exec-list li::before{content:'';position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.exec-list li strong{color:#fff}
+.tbl-wrap{overflow-x:auto;margin-bottom:20px;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+thead tr{background:var(--surface2)}
+thead th{padding:10px 12px;font-size:11px;font-weight:600;color:var(--muted);text-align:left;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td{padding:9px 12px;font-size:12px;color:var(--text);vertical-align:top}
+.td-date{color:var(--accent);font-weight:600;white-space:nowrap;font-size:11px}
+.td-event{font-weight:600;color:#fff}
+.td-league{color:var(--muted);font-size:11px}
+.td-why{color:var(--muted);font-size:12px}
+.td-action{color:var(--text);font-size:12px}
+.month-section{margin-bottom:10px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.month-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface2);cursor:pointer;user-select:none}
+.month-header:hover{background:var(--surface3)}
+.month-name{font-size:14px;font-weight:600;color:#fff}
+.month-count{font-size:11px;color:var(--muted)}
+.month-arrow{font-size:12px;color:var(--muted);transition:transform .2s}
+.month-arrow.open{transform:rotate(180deg)}
+.month-body{display:none}
+.month-body.open{display:block}
+.window-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.window-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.window-title{font-size:14px;font-weight:600;color:#fff}
+.window-timing{font-size:11px;color:var(--accent);font-weight:600;flex-shrink:0}
+.window-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.window-item{font-size:12px}
+.window-item-lbl{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.window-item-val{color:var(--text)}
+.window-hook{background:var(--surface2);border-left:2px solid var(--orange);padding:8px 10px;border-radius:0 4px 4px 0;font-size:12px;color:var(--text);margin-top:8px;font-style:italic}
+.priority-block{margin-bottom:16px}
+.priority-block-title{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:6px 6px 0 0;font-size:13px;font-weight:600}
+.priority-block-title.immediate{background:#E8400A22;color:#FF7A50;border:1px solid #E8400A44}
+.priority-block-title.short{background:#F0A50022;color:#F0C060;border:1px solid #F0A50044}
+.priority-block-title.future{background:rgba(0,163,255,0.12);color:var(--accent);border:1px solid rgba(0,163,255,0.3)}
+.priority-items{background:var(--surface);border:1px solid var(--border);border-radius:0 0 6px 6px;padding:6px 0}
+.priority-item{display:flex;align-items:flex-start;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);line-height:1.5}
+.priority-item:last-child{border-bottom:none}
+.priority-num{flex-shrink:0;width:18px;height:18px;border-radius:50%;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--accent);margin-top:1px}
+.act-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px;margin-bottom:8px}
+.act-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.act-event{font-size:13px;font-weight:600;color:#fff}
+.act-body{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act-field{font-size:12px}
+.act-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.act-val{color:var(--text);line-height:1.5}
+.act-hook{background:var(--surface2);border-left:2px solid var(--accent);padding:7px 10px;border-radius:0 4px 4px 0;font-size:12px;color:var(--text);grid-column:1/-1;font-style:italic}
+.footer{text-align:center;padding:24px 0 0;font-size:11px;color:var(--dim)}
+hr.sec{border:none;border-top:1px solid var(--border);margin:20px 0}
+.highlight-box{background:rgba(232,102,10,0.1);border:1px solid rgba(232,102,10,0.3);border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.highlight-box p{font-size:13px;color:#FFB880;line-height:1.6}
+.highlight-box strong{color:#FF8040}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="header">
+  <div class="header-top">
+    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="17" stroke="#00A3FF" stroke-width="1.5" fill="rgba(0,163,255,0.08)"/>
+      <line x1="20" y1="3" x2="20" y2="37" stroke="#00A3FF" stroke-width="1.2"/>
+      <line x1="3" y1="20" x2="37" y2="20" stroke="#00A3FF" stroke-width="1.2"/>
+      <path d="M5 12 C11 16 29 16 35 12" stroke="#00A3FF" stroke-width="1" fill="none"/>
+      <path d="M5 28 C11 24 29 24 35 28" stroke="#00A3FF" stroke-width="1" fill="none"/>
+      <circle cx="20" cy="20" r="3.5" fill="rgba(0,163,255,0.25)" stroke="#00A3FF" stroke-width="1"/>
+    </svg>
+    <div>
+      <div class="brand-name">Basketball Scout AI &nbsp;/&nbsp; The Atlas</div>
+      <div class="page-title">Basketball World Calendar 2026–27</div>
+      <div class="page-sub">Global basketball events, player movement windows &amp; ScoutAI activation calendar</div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-line">Prepared May 2026</div>
+      <div class="meta-line">Internal strategic tool</div>
+      <div><span class="badge-conf">Confidential</span></div>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-box"><div class="stat-num">12</div><div class="stat-lbl">months mapped</div></div>
+    <div class="stat-box"><div class="stat-num">40+</div><div class="stat-lbl">leagues covered</div></div>
+    <div class="stat-box"><div class="stat-num">30+</div><div class="stat-lbl">can't-miss events</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:#FF7A50">Jul 9</div><div class="stat-lbl">Vegas activation</div></div>
+    <div class="stat-box"><div class="stat-num">13</div><div class="stat-lbl">movement windows</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:#E8660A">10</div><div class="stat-lbl">exposure camps</div></div>
+  </div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('overview',event)">Overview</button>
+  <button class="tab-btn" onclick="switchTab('calendar',event)">Calendar</button>
+  <button class="tab-btn" onclick="switchTab('windows',event)">Movement windows</button>
+  <button class="tab-btn" onclick="switchTab('leagues',event)">League calendars</button>
+  <button class="tab-btn" onclick="switchTab('fiba',event)">FIBA / Intl</button>
+  <button class="tab-btn" onclick="switchTab('camps',event)">Exposure camps</button>
+  <button class="tab-btn" onclick="switchTab('social',event)">Social media</button>
+  <button class="tab-btn" onclick="switchTab('outreach',event)">Sales outreach</button>
+  <button class="tab-btn" onclick="switchTab('priorities',event)">Priorities</button>
+</div>
+
+<!-- TAB 1: OVERVIEW -->
+<div id="tab-overview" class="section active">
+  <div class="highlight-box">
+    <p><strong>Vegas activation: July 9–19, 2026.</strong> All 30 NBA teams. Every agent, scout, coach, and player decision-maker in one city. Everything between now and July 9 is preparation. Work backwards from this date.</p>
+  </div>
+  <div class="section-title">Executive summary</div>
+  <ul class="exec-list">
+    <li><strong>The double movement window (June 23–July 6)</strong> — NBA Draft + Free Agency + international free agency opening — is the single most important player outreach period of the year. Lead with the Atlas. "Your next team is one search away."</li>
+    <li><strong>NCAA Transfer Portal (April 7–21)</strong> is the most important college window. 1,000+ players enter the portal within 72 hours of opening. The "Find My Transfer" tool is the hook for every college coach and player we contact.</li>
+    <li><strong>EuroLeague Final Four (May 22–24, Athens)</strong> is the biggest international event before Vegas. Post daily. Reach out to European coaches and agents. Show that Basketball Scout AI / The Atlas covers the global game.</li>
+    <li><strong>International free agency (June–August)</strong> is underserved by every platform. Players finishing seasons in Spain, Italy, Turkey, Australia, and China are all asking "what's next?" right now. Basketball Scout AI / The Atlas answers that question.</li>
+  </ul>
+  <div class="section-title">Top events — high priority</div>
+  <div class="cards-grid">
+    <div class="event-card high">
+      <div class="card-date">May 10, 2026</div>
+      <div class="card-title">NBA Draft Lottery</div>
+      <div class="card-league">Chicago — McCormick Place</div>
+      <div class="card-body">Determines draft order. Franchise-altering moment. All eyes on which team wins the #1 pick.</div>
+      <div class="card-angle">What does each lottery team need? Basketball Scout AI / The Atlas can show which players fit each team's system right now.</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span><span class="badge b-social">Social</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">May 10–17, 2026</div>
+      <div class="card-title">NBA Draft Combine</div>
+      <div class="card-league">Chicago — Wintrust Arena</div>
+      <div class="card-body">73 top prospects measured, tested, interviewed. Pre-draft market opens. Agents and scouts converge.</div>
+      <div class="card-angle">Basketball Scout AI / The Atlas profiles on every combine invite. Analytics breakdown of standouts before media catches on.</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-scouts">Scouts</span><span class="badge b-agents">Agents</span><span class="badge b-social">Social</span><span class="badge b-outreach">Outreach</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">May 22–24, 2026</div>
+      <div class="card-title">EuroLeague Final Four</div>
+      <div class="card-league">Athens, Greece — Telekom Center</div>
+      <div class="card-body">Biggest European club basketball event. Semifinals May 22, championship May 24. Top global players on one floor.</div>
+      <div class="card-angle">Final Four player profiles via Basketball Scout AI / The Atlas. "The best basketball you haven't watched yet" — post daily.</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span><span class="badge b-social">Social</span><span class="badge b-outreach">Outreach</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Jun 3–19, 2026</div>
+      <div class="card-title">NBA Finals</div>
+      <div class="card-league">Home courts TBD (up to 7 games)</div>
+      <div class="card-body">Games 1–7. Biggest annual basketball event. Global viewership peak. Every basketball fan is watching.</div>
+      <div class="card-angle">Daily player spotlight series tied to game performance. "We had this player in Basketball Scout AI / The Atlas before the season started."</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-fans">All audiences</span><span class="badge b-social">Social</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Jun 23–24, 2026</div>
+      <div class="card-title">NBA Draft</div>
+      <div class="card-league">Brooklyn, New York</div>
+      <div class="card-body">Round 1 (Jun 23) and Round 2 (Jun 24). Culmination of the player development cycle. Massive media moment globally.</div>
+      <div class="card-angle">Draft class deep-dives. Pre/post-draft Basketball Scout AI / The Atlas breakdowns. "Here's the undrafted player who should have gone in the first round."</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-agents">Agents</span><span class="badge b-scouts">Scouts</span><span class="badge b-social">Social</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Jun 30, 2026</div>
+      <div class="card-title">NBA Free Agency opens</div>
+      <div class="card-league">Moratorium starts 6pm ET · Signings official Jul 6</div>
+      <div class="card-body">Negotiations begin. Moratorium through July 6. Most player movement compressed into 72 hours.</div>
+      <div class="card-angle">Top free agent tracker. Team needs vs. available players — Basketball Scout AI / The Atlas answers this instantly.</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span><span class="badge b-outreach">Outreach</span></div>
+    </div>
+    <div class="event-card high" style="border-left:3px solid var(--orange)">
+      <div class="card-date" style="color:var(--orange)">Jul 9–19, 2026 ★ ACTIVATION PEAK</div>
+      <div class="card-title">NBA Summer League — Las Vegas</div>
+      <div class="card-league">Thomas &amp; Mack Center + Pavilion, UNLV</div>
+      <div class="card-body">All 30 NBA teams. Every agent, scout, coach, and decision-maker in one city for 11 days. Concurrent: NBA Tech Expo, NBPA Vendor Show, SMWW Career Conference, pro exposure camps.</div>
+      <div class="card-angle">In-person demos. Pre-scheduled meetings. Exposure camp presence. Basketball Scout AI / The Atlas player profiles ready for every team's roster. This is the launch moment.</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-players">Players</span><span class="badge b-scouts">Scouts</span><span class="badge b-agents">Agents</span><span class="badge b-event">Event</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Apr 7–21, 2026 (recurring annually)</div>
+      <div class="card-title">NCAA Transfer Portal window</div>
+      <div class="card-league">NCAA D1 Men's · Women's: Apr 6–20</div>
+      <div class="card-body">Primary 15-day portal window. 1,000+ players enter in first 72 hours. Coaching staffs in full recruiting mode.</div>
+      <div class="card-angle">"Find My Transfer" tool activation. Portal fit matching content. "200 players entered the portal today. Here are 5 you should know."</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span><span class="badge b-product">Product</span><span class="badge b-outreach">Outreach</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Nov 12–19, 2026 (est.)</div>
+      <div class="card-title">NCAA early signing period</div>
+      <div class="card-league">NCAA Recruiting — Class of 2027</div>
+      <div class="card-body">High school players sign National Letters of Intent. Most programs lock in top recruits this week. Class rankings finalized.</div>
+      <div class="card-angle">Early signing class breakdowns. Program-fit content — "Which school is the best fit for this 5-star recruit?"</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-coaches">Coaches</span><span class="badge b-social">Social</span><span class="badge b-outreach">Outreach</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Mar 16 – Apr 5, 2027</div>
+      <div class="card-title">NCAA March Madness</div>
+      <div class="card-league">68-team field · Final Four: Detroit (Apr 3–5)</div>
+      <div class="card-body">Biggest US sports event. Career-defining moments. Final Four at Ford Field in Detroit. Championship Apr 5.</div>
+      <div class="card-angle">Bracket analytics. Breakout player Basketball Scout AI / The Atlas profiles. "The kid who carries [school] to the Elite Eight has 4 other players who could start in Europe."</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span><span class="badge b-fans">Fans</span><span class="badge b-social">Social</span></div>
+    </div>
+  </div>
+  <div class="section-title">Key medium-priority events</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:130px">Date</th><th style="width:180px">Event</th><th>League / Region</th><th>Why it matters</th><th style="width:90px">Priority</th></tr></thead>
+      <tbody>
+        <tr><td class="td-date">May 7–9, 2026</td><td class="td-event">BCL Final Four</td><td class="td-league">Basketball Champions League — Badalona, Spain</td><td class="td-why">3rd-tier European comp. 20+ country talent pool. Strong player market.</td><td><span class="badge b-med">Medium</span></td></tr>
+        <tr><td class="td-date">May 8, 2026</td><td class="td-event">WNBA season tip-off</td><td class="td-league">WNBA — USA (30th season)</td><td class="td-why">Fastest-growing US league. Key women's basketball market. Caitlin Clark legacy.</td><td><span class="badge b-med">Medium</span></td></tr>
+        <tr><td class="td-date">May 22–31, 2026</td><td class="td-event">BAL playoffs &amp; finals</td><td class="td-league">Basketball Africa League — Kigali, Rwanda</td><td class="td-why">NBA-backed. Fastest-growing global league. African talent pipeline.</td><td><span class="badge b-med">Medium</span></td></tr>
+        <tr><td class="td-date">Jun–Aug, 2026</td><td class="td-event">International free agency</td><td class="td-league">Global — Europe, Asia, LATAM, Australia</td><td class="td-why">Primary off-season for all int'l leagues. Most player signings happen in this window.</td><td><span class="badge b-high">High</span></td></tr>
+        <tr><td class="td-date">Oct 2026 (est.)</td><td class="td-event">NBA 2026–27 season tip-off</td><td class="td-league">NBA — 30 teams</td><td class="td-why">New season. New rosters. Anchors the global calendar reset.</td><td><span class="badge b-high">High</span></td></tr>
+        <tr><td class="td-date">Oct 2026 (est.)</td><td class="td-event">CBA China season opens</td><td class="td-league">CBA — China (20 teams)</td><td class="td-why">Highest-paying non-NBA league. 2 import spots per team. Season stacking prime target.</td><td><span class="badge b-med">Medium</span></td></tr>
+        <tr><td class="td-date">Oct 2026 (est.)</td><td class="td-event">EuroLeague season opens</td><td class="td-league">EuroLeague — 18 clubs</td><td class="td-why">Top European club competition resumes. New rosters debut after off-season movement.</td><td><span class="badge b-med">Medium</span></td></tr>
+        <tr><td class="td-date">Feb 2027 (est.)</td><td class="td-event">NBA All-Star Weekend</td><td class="td-league">NBA</td><td class="td-why">Cultural peak. All of basketball in one city. High engagement window.</td><td><span class="badge b-med">Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 2: CALENDAR -->
+<div id="tab-calendar" class="section">
+  <div class="section-note">Month-by-month from May 2026 through April 2027. Confirmed dates from official sources. (est.) = estimated from typical annual timing. Click any month to expand.</div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">May 2026</div><div class="month-count">6 events · 2 High · 3 Medium · 1 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">May 7–9</td><td class="td-event">BCL Final Four</td><td class="td-league">Badalona, Spain</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span></td><td class="td-action">European player spotlights. DM European club contacts.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">May 8</td><td class="td-event">WNBA season tip-off</td><td class="td-league">WNBA — USA</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">WNBA player Basketball Scout AI / The Atlas profiles. Rising stars content.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">May 10</td><td class="td-event">NBA Draft Lottery</td><td class="td-league">Chicago, IL</td><td><span class="badge b-scouts">Scouts</span><span class="badge b-agents">Agents</span></td><td class="td-action">"What each lottery team needs" post. Basketball Scout AI / The Atlas team-fit analysis.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">May 10–17</td><td class="td-event">NBA Draft Combine</td><td class="td-league">Chicago — Wintrust Arena</td><td><span class="badge b-scouts">Scouts</span><span class="badge b-agents">Agents</span></td><td class="td-action">Basketball Scout AI / The Atlas profiles on 73 combine invites. Standout analytics content.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">May 22–24</td><td class="td-event">EuroLeague Final Four</td><td class="td-league">Athens, Greece</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span></td><td class="td-action">Daily player spotlights. European coach/agent DMs. Post every game.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">May 22–31</td><td class="td-event">BAL playoffs &amp; finals</td><td class="td-league">Kigali, Rwanda</td><td><span class="badge b-scouts">Scouts</span><span class="badge b-players">Players</span></td><td class="td-action">African basketball content. BAL finals coverage. New audience opportunity.</td><td><span class="badge b-med">Medium</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">June 2026</div><div class="month-count">5 events · 3 High · 2 Medium</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Jun 3–19</td><td class="td-event">NBA Finals (G1–G7)</td><td class="td-league">NBA — home courts TBD</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">Daily player spotlight series. "We had this player scouted before the season."</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Jun 11–21 (est.)</td><td class="td-event">Lega Basket Italy finals</td><td class="td-league">LBA Italy</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">Italian league free agents. Who is available this summer? Basketball Scout AI / The Atlas Italian player coverage.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Mid-Jun (est.)</td><td class="td-event">Liga ACB (Spain) finals</td><td class="td-league">ACB Spain</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span></td><td class="td-action">Spanish league finishes. Free agency window opens for Spanish-contract players.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Jun 23–24</td><td class="td-event">NBA Draft</td><td class="td-league">Brooklyn, NY</td><td><span class="badge b-scouts">Scouts</span><span class="badge b-agents">Agents</span></td><td class="td-action">Draft class analysis. Undrafted player spotlights. "Who should have been picked?"</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Jun 30</td><td class="td-event">NBA free agency moratorium</td><td class="td-league">NBA · Signings official Jul 6</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">Player-to-team fit rapid content. Outreach to int'l players whose seasons ended. Basketball Scout AI / The Atlas demos for agents.</td><td><span class="badge b-high">High</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">July 2026 — Vegas activation month</div><div class="month-count">4 events · All High</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Jul 6</td><td class="td-event">NBA signings official</td><td class="td-league">NBA</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">Signing tracker content. "Where did everyone land?" rapid-fire posts.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Jul 9–19 ★</td><td class="td-event">NBA Summer League — Las Vegas</td><td class="td-league">Thomas &amp; Mack + Pavilion, UNLV</td><td><span class="badge b-players">Players</span><span class="badge b-scouts">Scouts</span><span class="badge b-agents">Agents</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">In-person presence. Pre-scheduled demos. Live coverage. Breakout player spotlights daily.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Jul 9–19</td><td class="td-event">Pro exposure camps (Vegas week)</td><td class="td-league">Hart Sports (Jul 13–15) · Coast2Coast · HoopTicket — UNLV</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">Player sign-up outreach. DM camp attendees. Basketball Scout AI / The Atlas as the hook — "here's your profile." See Exposure Camps tab for full details.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Jul 9–19</td><td class="td-event">SMWW career conf. + NBA Tech Expo</td><td class="td-league">Thomas &amp; Mack Center, Vegas</td><td><span class="badge b-scouts">Scouts</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">Demo table (if available). Meeting with conference attendees. Basketball Scout AI / The Atlas product intro.</td><td><span class="badge b-high">High</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">August 2026</div><div class="month-count">3 events · 1 Medium · 2 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Aug 28 (est.)</td><td class="td-event">FIBA WC 2027 qualifiers — European 2nd round</td><td class="td-league">FIBA Europe</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">National team roster tracker. Basketball Scout AI / The Atlas coverage of qualifier windows. See FIBA / Intl tab.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Late Aug (est.)</td><td class="td-event">NBA 2026–27 training camps open</td><td class="td-league">NBA</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">New roster previews. Team-by-team Basketball Scout AI / The Atlas breakdowns. Final cuts watch.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Aug–Sep (est.)</td><td class="td-event">EuroProBasket Showcase — Spain</td><td class="td-league">Alicante / Murcia, Spain</td><td><span class="badge b-players">Players</span><span class="badge b-scouts">Scouts</span></td><td class="td-action">Pre-season European camp. Players signing for upcoming season. See Exposure Camps tab.</td><td><span class="badge b-low">Low</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">September 2026</div><div class="month-count">3 events · 1 Medium · 2 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Sep (est.)</td><td class="td-event">EuroLeague / EuroCup pre-season</td><td class="td-league">EuroLeague / EuroCup</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">New roster reveals. European squad previews via Basketball Scout AI / The Atlas. Outreach to new club signings.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Sep (est.)</td><td class="td-event">NBL Australia season opens</td><td class="td-league">NBL Australia</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">NBL season preview. Basketball Scout AI / The Atlas APAC player database. Season stacking follow-up content.</td><td><span class="badge b-low">Low</span></td></tr>
+      <tr><td class="td-date">Late Sep (est.)</td><td class="td-event">European domestic league pre-seasons</td><td class="td-league">ACB, LBA, BSL, Pro A</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span></td><td class="td-action">League preview series. Import player rosters finalized — last call for signings.</td><td><span class="badge b-low">Low</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">October 2026</div><div class="month-count">5 events · 1 High · 3 Medium · 1 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Oct 20 (est.)</td><td class="td-event">NBA 2026–27 season tip-off</td><td class="td-league">NBA — 30 teams, 1,230 games</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">Season preview content. Team-by-team Basketball Scout AI / The Atlas breakdowns. Reset content calendar.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Oct (est.)</td><td class="td-event">EuroLeague season tip-off</td><td class="td-league">EuroLeague — 18 clubs</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">EuroLeague team previews. New signings debut. Basketball Scout AI / The Atlas European content calendar.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Oct (est.)</td><td class="td-event">CBA China season opens</td><td class="td-league">CBA China — 20 teams</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">CBA import player tracker. Season stacking guide. Outreach to agents with Asian-market clients.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Oct (est.)</td><td class="td-event">ACB Spain + LBA Italy seasons open</td><td class="td-league">Spain / Italy</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">European domestic league previews. Basketball Scout AI / The Atlas coverage update.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Oct (est.)</td><td class="td-event">KBL Korea + B.League Japan open</td><td class="td-league">KBL / B.League</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">Asia import tracker. Basketball Scout AI / The Atlas Asia market expansion content.</td><td><span class="badge b-low">Low</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">November 2026</div><div class="month-count">4 events · 1 High · 2 Medium · 1 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Nov 12–19 (est.)</td><td class="td-event">NCAA early signing period</td><td class="td-league">NCAA Recruiting — Class of 2027</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">Class rankings content. Program-fit tool campaign. Email every D1 coaching staff.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Nov (est.)</td><td class="td-event">NCAA Men's basketball season tip-off</td><td class="td-league">NCAA D1 Men's</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-fans">Fans</span></td><td class="td-action">Conference preview series. Transfer portal debut content — who's playing where?</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Nov (est.)</td><td class="td-event">NCAA Women's basketball season tip-off</td><td class="td-league">NCAA D1 Women's</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">WBB season previews. Basketball Scout AI / The Atlas women's player profiles.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Nov 13–24 (est.)</td><td class="td-event">FIBA WC 2027 qualifiers — Americas + Europe window</td><td class="td-league">FIBA Americas / Europe</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">FIBA qualifier tracker. National team call-ups. League schedule disruptions. See FIBA / Intl tab.</td><td><span class="badge b-low">Low</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">December 2026 – January 2027</div><div class="month-count">3 events · 1 Medium · 2 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Dec 25 (est.)</td><td class="td-event">NBA Christmas Day games</td><td class="td-league">NBA — 5 marquee matchups</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">Christmas Day matchup previews. Player-of-the-game spotlight posts. Peak engagement day.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Jan (est.)</td><td class="td-event">BSL Turkey playoffs begin</td><td class="td-league">Basketbol Süper Ligi — Turkey</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">Turkish league standouts. Basketball Scout AI / The Atlas BSL player coverage. Free agent preview for summer.</td><td><span class="badge b-low">Low</span></td></tr>
+      <tr><td class="td-date">Jan (est.)</td><td class="td-event">CBA China midseason import window</td><td class="td-league">CBA China</td><td><span class="badge b-players">Players</span><span class="badge b-agents">Agents</span></td><td class="td-action">CBA mid-season replacement tracker. Players between contracts — Basketball Scout AI / The Atlas outreach window.</td><td><span class="badge b-low">Low</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">February – March 2027</div><div class="month-count">5 events · 2 High · 2 Medium · 1 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Feb (est.)</td><td class="td-event">NBA All-Star Weekend</td><td class="td-league">NBA</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">All-Star analytics. "Snubbed players" content. Basketball Scout AI / The Atlas usage spike opportunity.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Feb (est.)</td><td class="td-event">NCAA conference tournament season</td><td class="td-league">NCAA D1</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">Conference title content. Bubble watch. Program-needs identification for portal prep.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Feb 12–24 (est.)</td><td class="td-event">FIBA WC 2027 qualifiers — Final European window</td><td class="td-league">FIBA Europe</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">Final qualifier drama. Who punched their ticket to Qatar? National roster previews. See FIBA / Intl tab.</td><td><span class="badge b-low">Low</span></td></tr>
+      <tr><td class="td-date">Mar 16+</td><td class="td-event">NCAA March Madness (68-team field)</td><td class="td-league">NCAA D1 Men's</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">Bracket analytics. Breakout player Basketball Scout AI / The Atlas profiles. "The kid who just went off for 35 — here's his full report."</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Mar (est.)</td><td class="td-event">EuroLeague playoffs — Top 8 series</td><td class="td-league">EuroLeague</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span></td><td class="td-action">Playoff matchup breakdowns. Basketball Scout AI / The Atlas player comparisons for each series.</td><td><span class="badge b-med">Medium</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">April 2027</div><div class="month-count">5 events · 2 High · 2 Medium · 1 Low</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table><thead><tr><th>Date</th><th>Event</th><th>League / Region</th><th>Target</th><th>ScoutAI activation</th><th>Priority</th></tr></thead><tbody>
+      <tr><td class="td-date">Apr 3–5</td><td class="td-event">NCAA Final Four &amp; National Championship</td><td class="td-league">Ford Field — Detroit, MI</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">Championship content. Draft-eligible breakouts. Consider on-the-ground presence.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Apr 6–20 (est.)</td><td class="td-event">NCAA Women's transfer portal window</td><td class="td-league">NCAA D1 Women's</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">WBB portal tracker. Basketball Scout AI / The Atlas women's database activation. Coach outreach email blast.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Apr 7–21 (est.) ★</td><td class="td-event">NCAA Men's transfer portal window</td><td class="td-league">NCAA D1 Men's</td><td><span class="badge b-coaches">Coaches</span><span class="badge b-players">Players</span></td><td class="td-action">"Find My Transfer" full activation. Email every program. Best single outreach window of the year.</td><td><span class="badge b-high">High</span></td></tr>
+      <tr><td class="td-date">Apr (est.)</td><td class="td-event">NBA Play-In Tournament</td><td class="td-league">NBA</td><td><span class="badge b-fans">All audiences</span></td><td class="td-action">High-stakes game content. Roster pressure watch — agents and players paying attention.</td><td><span class="badge b-med">Medium</span></td></tr>
+      <tr><td class="td-date">Apr (est.)</td><td class="td-event">WNBA Draft 2027</td><td class="td-league">WNBA</td><td><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></td><td class="td-action">WNBA draft class profiles. Basketball Scout AI / The Atlas women's draft coverage. Growing audience.</td><td><span class="badge b-low">Low</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+</div>
+
+<!-- TAB 3: MOVEMENT WINDOWS -->
+<div id="tab-windows" class="section">
+  <div class="section-note">The best time to reach a player is within 72 hours of their last game. The best time to reach a coach is when the portal opens. Use this section to time all outreach — don't reach out randomly.</div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">NCAA men's transfer portal</div><span class="badge b-high" style="flex-shrink:0">High priority</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">Apr 7–21, 2026 · Repeats Apr 7–21, 2027</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">College players, D1 coaching staffs, player agents</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Finding best-fit program, roster needs, NIL opportunities</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">"Find My Transfer" tool — player-to-program fit matching</div></div>
+    </div>
+    <div class="window-hook">"Portal opens today. We can show you exactly which players fit your system in under 5 minutes."</div>
+  </div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">NCAA women's transfer portal</div><span class="badge b-med" style="flex-shrink:0">Medium priority</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">Apr 6–20, 2026 · Repeats Apr 2027</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">WBB players, women's coaching staffs</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Fit, playing time, coaching staff quality, WNBA pipeline</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">Women's portal tracker. Basketball Scout AI / The Atlas women's database expansion.</div></div>
+    </div>
+    <div class="window-hook">"Women's portal closes April 20. Here are 10 available guards in the portal right now — searchable by position, stats, and fit."</div>
+  </div>
+  <div class="window-card" style="border:1px solid rgba(232,102,10,0.3)">
+    <div class="window-header"><div class="window-title">International free agency — the main event</div><span class="badge b-high" style="flex-shrink:0">High priority</span></div>
+    <div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:8px">Late June – August, annually · Peak: Jul 6 – Aug 31</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">Pro players finishing European/Asian seasons, agents, int'l clubs</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Best contract, right league, season stacking, career fit</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">Season stacking guide. Basketball Scout AI / The Atlas player-to-league fit tool. "Where should you play next?"</div></div>
+    </div>
+    <div class="window-hook">"Your season just ended. The best players already know where they're going next. We can show you your top 5 fits in under 5 minutes."</div>
+  </div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">NBA free agency + draft</div><span class="badge b-high" style="flex-shrink:0">High priority</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">Jun 23–24 (Draft) · Jun 30 (moratorium) · Jul 6 (signings official)</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">All NBA players, agents, GMs, coaches</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Best deal, best fit, team building, market value</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">Team needs vs. available players. Draft class analytics. Undrafted free agent tracker.</div></div>
+    </div>
+    <div class="window-hook">"30 teams all have the same question: who fits? Basketball Scout AI / The Atlas answers that faster than any other platform."</div>
+  </div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">Vegas Summer League + exposure camp window</div><span class="badge b-high" style="flex-shrink:0">High priority</span></div>
+    <div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:8px">July 9–19, 2026 — Las Vegas, Nevada</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">Non-drafted players, undrafted FAs, fringe roster players, all NBA decision-makers</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">NBA roster spots, G League deals, international options</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">In-person demos. Player sign-up drives. Basketball Scout AI / The Atlas as the tool for every undrafted player.</div></div>
+    </div>
+    <div class="window-hook">"You didn't get drafted. Here's your next move — 5 leagues with open spots that fit your game, generated in 30 seconds."</div>
+  </div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">European league roster finalization</div><span class="badge b-med" style="flex-shrink:0">Medium priority</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">August–October, annually</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">European clubs, import player agents, American pros</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Filling import spots, EuroLeague license holders, salary cap</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">Import player tracker. Basketball Scout AI / The Atlas club-by-club breakdown of open spots.</div></div>
+    </div>
+    <div class="window-hook">"EuroLeague rosters are locking in. Here are 12 clubs still looking for an import point guard — all in Basketball Scout AI / The Atlas."</div>
+  </div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">CBA China import window</div><span class="badge b-med" style="flex-shrink:0">Medium priority</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">September–October (season open) · January (midseason)</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">American/int'l pros, CBA clubs, sports agents</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Highest-paying league outside NBA. 2 import spots per team. Midseason replacements common.</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">CBA import tracker. Season stacking guide. Basketball Scout AI / The Atlas China market coverage.</div></div>
+    </div>
+    <div class="window-hook">"CBA season starts in October. 40 import spots. Is your player's game a fit for the Chinese market? Basketball Scout AI / The Atlas can tell you."</div>
+  </div>
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">NCAA early signing period</div><span class="badge b-high" style="flex-shrink:0">High priority</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">November 12–19, 2026 (est.) — annually in mid-November</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Who is active</div><div class="window-item-val">College coaches, high school juniors/seniors, families</div></div>
+      <div class="window-item"><div class="window-item-lbl">What they care about</div><div class="window-item-val">Locking in top recruits before anyone else. Class ranking. Program needs.</div></div>
+      <div class="window-item"><div class="window-item-lbl">ScoutAI angle</div><div class="window-item-val">Recruiting class breakdowns. Program-fit tool for coaches still shopping uncommitted prospects.</div></div>
+    </div>
+    <div class="window-hook">"Signing period starts Monday. We have Basketball Scout AI / The Atlas profiles on every uncommitted top-100 recruit — searchable by fit, position, and academic profile."</div>
+  </div>
+</div>
+
+<!-- TAB 4: PROFESSIONAL LEAGUE CALENDARS -->
+<div id="tab-leagues" class="section">
+  <div class="section-note">T1–T4 professional leagues worldwide. Click any tier to expand. T1 = NBA ecosystem · T2 = elite European competitions · T3 = top domestic leagues globally · T4 = secondary pro leagues. Dates marked (est.) follow typical annual timing — confirm at league websites as seasons approach.</div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T1 — NBA Ecosystem</div><div class="month-count">4 leagues · NBA · G League · WNBA · BAL</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:100px">Country</th><th style="width:130px">Season Start</th><th style="width:130px">Season End</th><th>Key Dates / Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">NBA</td><td class="td-league">USA</td><td class="td-date">Oct 20, 2026</td><td class="td-date">Apr 2027</td><td class="td-why">Playoffs: Apr–Jun 2027 · Finals: Jun 2027 · Draft: Jun 23–24 · Free agency: Jun 30</td><td><span class="badge b-high">T1</span></td></tr>
+        <tr><td class="td-event">NBA G League</td><td class="td-league">USA / Canada</td><td class="td-date">Nov 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">Showcase Cup: Nov–Dec · Winter Showcase: Dec · Two-way conversion window: year-round</td><td><span class="badge b-high">T1</span></td></tr>
+        <tr><td class="td-event">WNBA</td><td class="td-league">USA</td><td class="td-date">May 8, 2026</td><td class="td-date">Oct 2026 (est.)</td><td class="td-why">WNBA Draft: Apr 2026 · Playoffs: Sep 2026 · Finals: Sep–Oct 2026 · Season 30</td><td><span class="badge b-high">T1</span></td></tr>
+        <tr><td class="td-event">Basketball Africa League (BAL)</td><td class="td-league">Africa</td><td class="td-date">Jan 2027 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">NBA-backed · 12 clubs · 5 conferences · 2026 BAL Finals: May 22–31, Kigali, Rwanda</td><td><span class="badge b-high">T1</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T2 — Elite European Competitions</div><div class="month-count">3 competitions · EuroLeague · EuroCup · BCL</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:120px">Region</th><th style="width:130px">Season Start</th><th style="width:130px">Season End</th><th>Key Dates / Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">EuroLeague</td><td class="td-league">Europe (18 clubs)</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">Final Four: May 2027 (host TBD) · 34 regular-season rounds · Top 8 playoffs · 2026 Final Four: Athens (May 22–24)</td><td><span class="badge b-med">T2</span></td></tr>
+        <tr><td class="td-event">EuroCup (7DAYS)</td><td class="td-league">Europe (20 clubs)</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">Finals: Apr 2027 · 2-leg format · Promotion path to EuroLeague · Second tier European hierarchy</td><td><span class="badge b-med">T2</span></td></tr>
+        <tr><td class="td-event">Basketball Champions League (BCL)</td><td class="td-league">Europe (32 clubs)</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">Final Four: May 2027 · 2026 Final Four: Badalona, Spain (May 7–9) · 20+ countries · Third-tier European</td><td><span class="badge b-med">T2</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T3 — Top Domestic Leagues (Europe)</div><div class="month-count">7 leagues · Spain · Italy · Turkey · France · Germany · Balkans · Greece</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:100px">Country</th><th style="width:130px">Season Start</th><th style="width:130px">Season End</th><th>Key Dates / Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">Liga ACB</td><td class="td-league">Spain</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Jun 2027 (est.)</td><td class="td-why">Finals: Jun 2027 · 18 teams · EuroLeague participants (Real Madrid, Barça, Valencia) · Strong import market</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">Lega Basket (LBA)</td><td class="td-league">Italy</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Jun 2027 (est.)</td><td class="td-why">Finals: Jun 2027 · 16 teams · Playoff series format · American imports highly valued · 2026 finals: Jun 11–21</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">Basketbol Süper Ligi (BSL)</td><td class="td-league">Turkey</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Jun 2027 (est.)</td><td class="td-why">Finals: Jun 2027 · 16 teams · Among Europe's highest-paying leagues · EuroLeague overlap</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">Betclic Élite (Pro A)</td><td class="td-league">France</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Jun 2027 (est.)</td><td class="td-why">Finals: Jun 2027 · 16 teams · BCL participants · Growing import market</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">Basketball Bundesliga (BBL)</td><td class="td-league">Germany</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Jun 2027 (est.)</td><td class="td-why">Finals: Jun 2027 · 18 teams · BBL Pokal cup mid-season · Strong import tradition</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">ABA League (Adriatic)</td><td class="td-league">Balkans (6 countries)</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">Finals: May 2027 · Serbia, Croatia, Slovenia, Montenegro, Bosnia, N. Macedonia · 12 teams</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">Greek Basket League (HEBA A1)</td><td class="td-league">Greece</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">Finals: May 2027 · 14 teams · EuroLeague participants (Panathinaikos, Olympiacos) · Import-heavy</td><td><span class="badge b-med">T3</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T3 — Asia-Pacific + CBA China</div><div class="month-count">4 leagues · China · Australia · Japan · South Korea</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:120px">Country</th><th style="width:130px">Season Start</th><th style="width:130px">Season End</th><th>Key Dates / Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">CBA (Chinese Basketball Association)</td><td class="td-league">China</td><td class="td-date">Oct/Nov 2026 (est.)</td><td class="td-date">Mar 2027 (est.)</td><td class="td-why">20 teams · 2 import spots per team · Midseason import window: Jan · Highest-paying non-NBA league</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">NBL Australia</td><td class="td-league">Australia / NZ</td><td class="td-date">Sep/Oct 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">10 teams · NBL Next Stars pipeline · Finals: Apr 2027 · Stacks well with NBA off-season</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">B.League (Japan)</td><td class="td-league">Japan</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">Finals: May 2027 · 24 B1 teams · 2–3 import spots · Rising salaries · B.League reform expanding capacity</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">KBL (Korean Basketball League)</td><td class="td-league">South Korea</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Mar 2027 (est.)</td><td class="td-why">10 teams · 2 import spots · Finals: Mar 2027 · Growing market · Mid-tier salary range</td><td><span class="badge b-med">T3</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T3 — Americas (Non-NBA)</div><div class="month-count">3 leagues · Argentina · Canada · Brazil</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:100px">Country</th><th style="width:130px">Season Start</th><th style="width:130px">Season End</th><th>Key Dates / Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">Liga Nacional (LNB Argentina)</td><td class="td-league">Argentina</td><td class="td-date">Aug 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">18 teams · Finals: Apr 2027 · South America's strongest league · FIBA Americas pathway</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">NBL Canada</td><td class="td-league">Canada</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Mar 2027 (est.)</td><td class="td-why">8 teams · Finals: Mar 2027 · G League feeder · Canadian-born player pipeline</td><td><span class="badge b-med">T3</span></td></tr>
+        <tr><td class="td-event">NBB (Brazil)</td><td class="td-league">Brazil</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">16 teams · Finals: Apr 2027 · LATAM's second-strongest · Growing international scouting</td><td><span class="badge b-med">T3</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T4 — Secondary European Leagues</div><div class="month-count">10 leagues · France · Italy · Turkey · UK · Lithuania · Latvia · Israel · Finland · Belgium · Portugal</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:100px">Country</th><th style="width:120px">Season Start</th><th style="width:120px">Season End</th><th>Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">LNB Pro B</td><td class="td-league">France</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">2nd division · 20 teams · Promotion to Betclic Élite · Entry-level pro for Americans</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">Lega A2</td><td class="td-league">Italy</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">2nd division · 32 teams (2 divisions) · Promotion playoff to LBA · Common US player entry</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">TBL (Türkiye Basketbol Ligi)</td><td class="td-league">Turkey</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">2nd division · 16 teams · BSL promotion/relegation · Developing import market</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">British Basketball League (BBL)</td><td class="td-league">UK</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">10 teams · English-speaking · BCL qualifier · Growing market · Mid-range salaries</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">LKL (Lithuania)</td><td class="td-league">Lithuania</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">12 teams · Žalgiris Kaunas (EuroLeague) · Baltic pathway to European top tier</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">LBL (Latvia)</td><td class="td-league">Latvia</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">8 teams · Entry-level professional · Baltic basketball circuit · VEF Rīga top club</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">Israeli Super League</td><td class="td-league">Israel</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">May 2027 (est.)</td><td class="td-why">12 teams · Maccabi Tel Aviv (EuroLeague) · BCL participants · Import-heavy</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">Korisliiga</td><td class="td-league">Finland</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">10 teams · Entry-level European · Strong import tradition · Gateway to higher leagues</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">EuroMillions Basketball League</td><td class="td-league">Belgium</td><td class="td-date">Sep 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">8 teams · BCL participants · Growing league · Import opportunities</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">Liga Portuguesa (LPB)</td><td class="td-league">Portugal</td><td class="td-date">Oct 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">10 teams · Entry-level European · Lisbon/Porto markets · Portuguese-speaking pipeline</td><td><span class="badge b-low">T4</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header" onclick="toggleMonth(this)"><div><div class="month-name">T4 — Other Americas + Pacific</div><div class="month-count">4 leagues · Mexico · Puerto Rico · Philippines · New Zealand</div></div><span class="month-arrow">▼</span></div>
+    <div class="month-body"><div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+      <thead><tr><th>League</th><th style="width:100px">Country</th><th style="width:130px">Season Start</th><th style="width:130px">Season End</th><th>Notes</th><th style="width:60px">Tier</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">LNBP (Liga Nacional)</td><td class="td-league">Mexico</td><td class="td-date">Nov 2026 (est.)</td><td class="td-date">Apr 2027 (est.)</td><td class="td-why">16 teams · Import slots · Growing Spanish-language market · Cross-border US player movement</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">BSN (Baloncesto Superior Nacional)</td><td class="td-league">Puerto Rico</td><td class="td-date">Apr 2027 (est.)</td><td class="td-date">Jul 2027 (est.)</td><td class="td-why">10 teams · Summer league · FIBA Americas pathway · English/Spanish bilingual</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">PBA (Philippine Basketball Association)</td><td class="td-league">Philippines</td><td class="td-date">Year-round (3 conferences)</td><td class="td-date">Year-round</td><td class="td-why">Philippine Cup: Jan–Apr · Commissioner's Cup (imports): May–Aug · Governors' Cup: Sep–Dec · 12 teams</td><td><span class="badge b-low">T4</span></td></tr>
+        <tr><td class="td-event">NZNBL (New Zealand)</td><td class="td-league">New Zealand</td><td class="td-date">Apr 2027 (est.)</td><td class="td-date">Jul 2027 (est.)</td><td class="td-why">6 teams · Summer league · NBL Australia feeder · Post-Vegas career option for undrafted players</td><td><span class="badge b-low">T4</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+</div>
+
+<!-- TAB 5: FIBA / INTERNATIONAL KEY DATES -->
+<div id="tab-fiba" class="section">
+  <div class="section-note">FIBA qualifying windows, world championships, and national team release obligations. These dates directly impact league schedules — clubs must release players, rosters shift, and market opportunities open around every window.</div>
+
+  <div class="highlight-box" style="background:rgba(0,163,255,0.08);border:1px solid rgba(0,163,255,0.3)">
+    <p><strong style="color:var(--accent)">Qatar 2027:</strong> The FIBA Basketball World Cup 2027 in Doha, Qatar is the next global basketball centerpiece. 32 nations. Full NBA player participation. Qualifying windows run through 2026–27, creating national team content opportunities every few months. This is a global activation moment equal to any major NBA event.</p>
+  </div>
+
+  <div class="section-title">FIBA World Cup 2027 — Road to Qatar (Qualifying Windows)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:210px">Window / Date</th><th style="width:170px">Qualifying Zone</th><th>Teams / Format</th><th>ScoutAI angle</th></tr></thead>
+      <tbody>
+        <tr><td class="td-date">Aug 28 – Sep 7, 2026 (est.)</td><td class="td-event">FIBA Europe — Window 4</td><td class="td-league">24 teams · Home-and-away format · 4 groups of 6</td><td class="td-action">National team call-up tracker. Which EuroLeague players get pulled? Which leagues pause?</td></tr>
+        <tr><td class="td-date">Nov 13–24, 2026 (est.)</td><td class="td-event">FIBA Europe — Window 5</td><td class="td-league">Critical window — standings tighten · Most league fixtures paused</td><td class="td-action">Qualification drama content. Which Americans are FIBA-eligible? Dual-nationality player tracker.</td></tr>
+        <tr><td class="td-date">Feb 12–24, 2027 (est.)</td><td class="td-event">FIBA Europe — Window 6 (Final)</td><td class="td-league">Final 6 spots to Qatar locked in · Must-win situations across 4 groups</td><td class="td-action">Who qualified? National roster previews. Post-qualification free agency movement.</td></tr>
+        <tr><td class="td-date">Aug – Nov 2026 (est.)</td><td class="td-event">FIBA Americas — Windows 4–5</td><td class="td-league">12 teams · USA, Canada, Argentina, Brazil, Dominican Rep., Puerto Rico + others</td><td class="td-action">Americas tracker. LATAM player market content. Dominican Republic / Puerto Rico national team coverage.</td></tr>
+        <tr><td class="td-date">Feb 2027 (est.)</td><td class="td-event">FIBA Americas — Window 6 (Final)</td><td class="td-league">Final Americas spots confirmed · 6 teams qualify for Qatar</td><td class="td-action">USA, Canada qualification confirmed. Player spotlights on all 6 qualifying national rosters.</td></tr>
+        <tr><td class="td-date">Aug – Sep 2026 (est.)</td><td class="td-event">FIBA Asia — Windows 3–4</td><td class="td-league">16 teams · China, Australia, Japan, Philippines, South Korea + others</td><td class="td-action">Asian market tracker. CBA, B.League, KBL national team obligations. Roster disruptions for clubs.</td></tr>
+        <tr><td class="td-date">Jul–Aug 2026 (est.)</td><td class="td-event">FIBA Africa / AfroBasket Qualifiers</td><td class="td-league">16 teams across 4 groups · BAL pipeline nations</td><td class="td-action">African basketball growth content. BAL player showcase. National team call-up tracker.</td></tr>
+        <tr><td class="td-date">Aug – Sep 2027</td><td class="td-event">FIBA Basketball World Cup 2027</td><td class="td-league">32 nations · Doha / Al Rayyan, Qatar</td><td class="td-action">Biggest global basketball event. Every player market activated simultaneously. Full Atlas database moment. 32 national roster content plays.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">Major International Tournaments 2026–27</div>
+  <div class="cards-grid">
+    <div class="event-card medium">
+      <div class="card-date">Sep 2026 (est.)</div>
+      <div class="card-title">FIBA Women's World Cup 2026</div>
+      <div class="card-league">Seville &amp; Tenerife, Spain</div>
+      <div class="card-body">12 nations. Peak women's international basketball. WNBA players representing national teams. Global women's basketball audience spike.</div>
+      <div class="card-angle">Women's basketball content play. WNBA player national team profiles. Atlas women's database activation.</div>
+      <div class="card-tags"><span class="badge b-med">Medium</span><span class="badge b-players">Players</span><span class="badge b-social">Social</span></div>
+    </div>
+    <div class="event-card high">
+      <div class="card-date">Aug – Sep 2027</div>
+      <div class="card-title">FIBA World Cup 2027 — Qatar</div>
+      <div class="card-league">Doha / Al Rayyan, Qatar · 32 nations</div>
+      <div class="card-body">First-ever World Cup in the Middle East. 32 teams. Full NBA player participation. Global audience across every basketball market simultaneously.</div>
+      <div class="card-angle">Full Atlas database moment. Every player market activated. 32-country national team content library. Biggest global basketball event since FIBA WC 2023.</div>
+      <div class="card-tags"><span class="badge b-high">High</span><span class="badge b-players">Players</span><span class="badge b-scouts">Scouts</span><span class="badge b-social">Social</span><span class="badge b-outreach">Outreach</span></div>
+    </div>
+    <div class="event-card medium">
+      <div class="card-date">Sep 2027 (est.)</div>
+      <div class="card-title">EuroBasket 2027</div>
+      <div class="card-league">Europe — host nations TBD</div>
+      <div class="card-body">24 European nations. Best players from NBA, EuroLeague, and domestic leagues. Follows directly after World Cup qualifying cycle.</div>
+      <div class="card-angle">European player database showcase. National team roster coverage. Post-event free agency market impact on European leagues.</div>
+      <div class="card-tags"><span class="badge b-med">Medium</span><span class="badge b-coaches">Coaches</span><span class="badge b-agents">Agents</span><span class="badge b-social">Social</span></div>
+    </div>
+    <div class="event-card low">
+      <div class="card-date">2027 (est.)</div>
+      <div class="card-title">FIBA AmeriCup 2027</div>
+      <div class="card-league">Americas — host city TBD</div>
+      <div class="card-body">12 nations. FIBA Americas continental championship. Argentina, Brazil, Dominican Republic, Venezuela headliners.</div>
+      <div class="card-angle">LATAM player market content. National team storylines. Argentina and Brazil player database showcase.</div>
+      <div class="card-tags"><span class="badge b-low">Lower</span><span class="badge b-players">Players</span><span class="badge b-coaches">Coaches</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">National Team Release Windows — Impact on Leagues</div>
+  <div class="section-note">When FIBA windows run, leagues must release players under national team contracts. Import players (Americans, non-EU) are typically NOT under release obligations — a key signing advantage for clubs recruiting Americans.</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:160px">Window</th><th style="width:160px">Approx. Dates</th><th>League Impact</th><th>Market opportunity</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">Pre-season window</td><td class="td-date">Late Aug – Sep 2026</td><td class="td-league">EuroLeague / domestic pre-seasons disrupted · Some clubs field incomplete rosters</td><td class="td-action">Clubs seeking import cover. Players in transition. Outreach window for unsettled players.</td></tr>
+        <tr><td class="td-event">November window</td><td class="td-date">Nov 13–24, 2026</td><td class="td-league">Mid-season games paused or rescheduled · Key playoff races affected</td><td class="td-action">League standings tracker — which clubs are most exposed? American import availability spikes.</td></tr>
+        <tr><td class="td-event">February window</td><td class="td-date">Feb 12–24, 2027</td><td class="td-league">Late-season impact · Playoff race disruptions · EuroLeague Top 8 implications</td><td class="td-action">Final World Cup qualifier stakes. National team narrative peaks. Roster drama content.</td></tr>
+        <tr><td class="td-event">Summer window (WC prep)</td><td class="td-date">Jul – Aug 2027</td><td class="td-league">All leagues in off-season · Full national team squads available · Peak preparation</td><td class="td-action">World Cup prep camps. Player availability tracker. Last-chance contract signings before WC.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 6: PRO EXPOSURE CAMPS -->
+<div id="tab-camps" class="section">
+  <div class="section-note">Pro basketball exposure camps run year-round — from European showcases in winter to the Vegas Summer League week in July. The Las Vegas window (Jul 9–19) is the highest-concentration moment. International scouts and pro coaches attend in person and contracts are signed on-site.</div>
+
+  <div class="highlight-box" style="background:rgba(232,102,10,0.08);border:1px solid rgba(232,102,10,0.3)">
+    <p><strong style="color:#FF8040">Vegas Week (Jul 9–19, 2026):</strong> The most important pro exposure window of the year. Hart Sports, Coast2Coast, and HoopTicket all run concurrent with NBA Summer League at UNLV. <strong style="color:#FF8040">Every agent, scout, and decision-maker is in Las Vegas.</strong> Players who aren't at a camp should be in the stands. Basketball Scout AI / The Atlas profiles are the hook for every undrafted player during this window.</p>
+  </div>
+
+  <div class="section-title">Winter / Spring Camps</div>
+
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">ESL (Elite Sports League) European Exposure Camps</div><span class="badge b-low" style="flex-shrink:0">Jan – Apr</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">January – April · Multiple European cities</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">Various European cities — Spain, Italy, France, Germany</div></div>
+      <div class="window-item"><div class="window-item-lbl">Who attends</div><div class="window-item-val">European club scouts, agents, pro coaches — primarily T3/T4 market</div></div>
+      <div class="window-item"><div class="window-item-lbl">Best for</div><div class="window-item-val">Players targeting European T3/T4 contracts. Entry-level international market.</div></div>
+    </div>
+    <div class="window-hook">European market access during the season. Players who perform well can be signed directly to mid-season or summer contracts by attending clubs.</div>
+  </div>
+
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">Euro-Grades International Basketball Showcase</div><span class="badge b-low" style="flex-shrink:0">Mar – Apr</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">March – April · Spain (Madrid or Barcelona area)</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">Spain — Madrid or Barcelona area (varies by year)</div></div>
+      <div class="window-item"><div class="window-item-lbl">Who attends</div><div class="window-item-val">ACB, LEB Oro scouts · Spanish agents · European coaching contacts</div></div>
+      <div class="window-item"><div class="window-item-lbl">Best for</div><div class="window-item-val">American players ready for the European market. Spanish league entry point.</div></div>
+    </div>
+    <div class="window-hook">Strong connection to ACB, LEB Oro (Spain's 2nd division), and BCL participants. Players have been signed directly from this showcase.</div>
+  </div>
+
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">Court-Side Basketball Pro Showcase</div><span class="badge b-low" style="flex-shrink:0">Spring / Summer</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">Spring – Summer · USA + European stops</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">Multiple US cities + European locations</div></div>
+      <div class="window-item"><div class="window-item-lbl">Who attends</div><div class="window-item-val">International scouts, agents, pro coaches from multiple leagues</div></div>
+      <div class="window-item"><div class="window-item-lbl">Best for</div><div class="window-item-val">Players seeking first or next international contract. Multi-league exposure in one event.</div></div>
+    </div>
+    <div class="window-hook">Film sent to pro coaches worldwide. Players receive written feedback and professional placement assistance after the event.</div>
+  </div>
+
+  <div class="section-title" style="border-left:3px solid var(--orange);padding-left:10px;border-bottom:none;margin-bottom:12px;color:var(--orange)">★ Vegas Week — Las Vegas, July 9–19, 2026</div>
+
+  <div class="window-card" style="border:1px solid rgba(232,102,10,0.5)">
+    <div class="window-header"><div class="window-title">Hart Sports Management (HSM) Exposure Camp</div><span class="badge b-high" style="flex-shrink:0">★ Highest Priority</span></div>
+    <div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:8px">July 13–15, 2026 · Las Vegas, NV (during NBA Summer League)</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">Las Vegas, NV — UNLV area (concurrent with Summer League)</div></div>
+      <div class="window-item"><div class="window-item-lbl">Guarantee</div><div class="window-item-val">Min. 4 full games + 1 team practice + Top 20 All-Star Game · Free game video included</div></div>
+      <div class="window-item"><div class="window-item-lbl">Contact (by invitation)</div><div class="window-item-val">Michael Hart · hartsports@aol.com · (732) 278-9058</div></div>
+    </div>
+    <div class="window-hook">25+ year industry leader. 1,500+ players placed professionally across 24 years. Strategically timed during NBA Summer League — every decision-maker in basketball is in Vegas. Gold standard for pro exposure camps.</div>
+  </div>
+
+  <div class="window-card" style="border:1px solid rgba(232,102,10,0.35)">
+    <div class="window-header"><div class="window-title">Coast2Coast International Basketball Showcase</div><span class="badge b-high" style="flex-shrink:0">High Priority</span></div>
+    <div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:8px">Jun 13–14 (Texas) · July 2026 (Las Vegas) · + NC and other US stops</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Locations</div><div class="window-item-val">Northlake, TX (Jun) · Las Vegas, NV (Jul) · Winston-Salem, NC · + other US cities</div></div>
+      <div class="window-item"><div class="window-item-lbl">Who scouts</div><div class="window-item-val">Pro teams from Europe, Asia, G League, Canada — in person · Malta, Slovakia + others offer contracts on-site</div></div>
+      <div class="window-item"><div class="window-item-lbl">Film</div><div class="window-item-val">All games filmed and posted to Coast2Coast YouTube channel · Full 2026 schedule at coast2coastbasketball.com</div></div>
+    </div>
+    <div class="window-hook">#1 place to be seen by pro coaches worldwide. International contracts signed on-site. Multiple stops throughout the year.</div>
+  </div>
+
+  <div class="window-card" style="border:1px solid rgba(232,102,10,0.25)">
+    <div class="window-header"><div class="window-title">HoopTicket Pro Showcase</div><span class="badge b-high" style="flex-shrink:0">High Priority</span></div>
+    <div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:8px">July 2026 · Las Vegas, NV (NBA Summer League week)</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">Las Vegas, NV</div></div>
+      <div class="window-item"><div class="window-item-lbl">Who attends</div><div class="window-item-val">NBA scouts, international agents, G League staff, pro coaches from multiple leagues</div></div>
+      <div class="window-item"><div class="window-item-lbl">Focus</div><div class="window-item-val">Undrafted players and those seeking international pro contracts. First-contract market.</div></div>
+    </div>
+    <div class="window-hook">Runs during peak Vegas week alongside NBA Summer League. Direct access to all 30 NBA franchises and international scouts in one location over 11 days.</div>
+  </div>
+
+  <div class="section-title">Late Summer / Fall Camps</div>
+
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">EuroProBasket Showcase — Spain</div><span class="badge b-med" style="flex-shrink:0">Aug – Sep</span></div>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:8px">August – September · Alicante / Murcia, Spain</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">Alicante or Murcia, Spain (varies by year)</div></div>
+      <div class="window-item"><div class="window-item-lbl">Who attends</div><div class="window-item-val">European club coaches and scouts (T2–T4) · ACB, LEB, BCL contacts</div></div>
+      <div class="window-item"><div class="window-item-lbl">Best for</div><div class="window-item-val">American players seeking Spanish league entry. T3/T4 European market. Pre-season timing.</div></div>
+    </div>
+    <div class="window-hook">Timed just before European leagues open rosters. Players who stand out can sign directly for the upcoming October season. Visit europrobasket.com for registration and 2026 dates.</div>
+  </div>
+
+  <div class="section-title">Year-Round / TBC</div>
+
+  <div class="window-card">
+    <div class="window-header"><div class="window-title">OMS Basketball Camp</div><span class="badge b-low" style="flex-shrink:0">TBC — 2026</span></div>
+    <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:8px">Dates TBC — verify directly at official OMS website or social media</div>
+    <div class="window-grid">
+      <div class="window-item"><div class="window-item-lbl">Location</div><div class="window-item-val">TBC — confirm directly with OMS</div></div>
+      <div class="window-item"><div class="window-item-lbl">Focus</div><div class="window-item-val">Pro exposure camp with international scouting component</div></div>
+      <div class="window-item"><div class="window-item-lbl">Status</div><div class="window-item-val">2026 dates not yet publicly confirmed at time of publication</div></div>
+    </div>
+    <div class="window-hook">Contact OMS directly for current 2026 schedule, registration, and availability. International scouting component present in prior years — verify current scope before committing.</div>
+  </div>
+
+  <div class="section-title">Quick Reference — All Camps at a Glance</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Camp</th><th style="width:200px">Date(s)</th><th>Location</th><th style="width:130px">Priority</th></tr></thead>
+      <tbody>
+        <tr><td class="td-event">ESL European Camps</td><td class="td-date">Jan – Apr</td><td class="td-league">Multiple European cities</td><td><span class="badge b-low">T3/T4 market</span></td></tr>
+        <tr><td class="td-event">Euro-Grades Showcase</td><td class="td-date">Mar – Apr</td><td class="td-league">Spain (Madrid / Barcelona)</td><td><span class="badge b-low">Spain market</span></td></tr>
+        <tr><td class="td-event">Court-Side Basketball Showcase</td><td class="td-date">Spring – Summer</td><td class="td-league">USA + Europe</td><td><span class="badge b-med">Multi-league</span></td></tr>
+        <tr><td class="td-event">Coast2Coast — Texas</td><td class="td-date">Jun 13–14, 2026</td><td class="td-league">Northlake, TX</td><td><span class="badge b-high">High</span></td></tr>
+        <tr><td class="td-event">Hart Sports Management (HSM) ★</td><td class="td-date">Jul 13–15, 2026</td><td class="td-league">Las Vegas, NV ★</td><td><span class="badge b-high">Highest</span></td></tr>
+        <tr><td class="td-event">HoopTicket Pro Showcase</td><td class="td-date">July 2026</td><td class="td-league">Las Vegas, NV ★</td><td><span class="badge b-high">High</span></td></tr>
+        <tr><td class="td-event">Coast2Coast — Las Vegas</td><td class="td-date">July 2026</td><td class="td-league">Las Vegas, NV ★</td><td><span class="badge b-high">High</span></td></tr>
+        <tr><td class="td-event">EuroProBasket Showcase</td><td class="td-date">Aug – Sep</td><td class="td-league">Alicante / Murcia, Spain</td><td><span class="badge b-med">European market</span></td></tr>
+        <tr><td class="td-event">Coast2Coast — East Coast stops</td><td class="td-date">Ongoing (NC + other cities)</td><td class="td-league">Winston-Salem, NC + others</td><td><span class="badge b-med">Medium</span></td></tr>
+        <tr><td class="td-event">OMS Basketball Camp</td><td class="td-date">TBC 2026</td><td class="td-league">TBC — verify with OMS</td><td><span class="badge b-low">Verify first</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 7: SOCIAL MEDIA -->
+<div id="tab-social" class="section">
+  <div class="section-note">For Thomas (social media) and the ScoutAI team. One or two events per week — give Thomas the basketball context, let him handle format and production. Platform notes are starting points, not rules.</div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">EuroLeague Final Four — May 22–24</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">Instagram Reels / TikTok</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Player spotlight reels for Final Four MVPs. Daily posts for each game. Tie to Basketball Scout AI / The Atlas profiles.</div></div><div class="act-hook">"The best basketball player you've never heard of is playing in Athens right now." [Player name] — full Basketball Scout AI / The Atlas profile in bio.</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Brand awareness · international audience</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">NBA Draft Lottery — May 10</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">Instagram / TikTok / X</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">"What each lottery team needs" carousel graphic. Post before the lottery, follow up after with winner analysis.</div></div><div class="act-hook">"The Wizards have the #1 pick. Here's exactly who they should target — and 3 players you haven't thought of yet."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Engagement · viral potential · credibility with scouts/agents</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">NBA Draft Combine — May 10–17</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">LinkedIn / X</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Analytics breakdown of combine standouts. Position Basketball Scout AI / The Atlas as the intelligence layer behind the numbers.</div></div><div class="act-hook">"The combine doesn't tell the whole story. Here's what the full data actually says about the top 10 prospects."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Credibility · professional audience (scouts, agents, front offices)</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">NCAA Transfer Portal — Apr 7–21</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">Instagram / TikTok / X</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Daily portal tracker graphics. School-by-school analysis. Top available players by position.</div></div><div class="act-hook">"200 D1 players entered the portal today. Here are 5 that should be on every mid-major coach's radar." Link to Basketball Scout AI / The Atlas in bio.</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Coach outreach activation · sign-up driver · viral in coaching community</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">NBA Finals — Jun 3–19</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">All platforms — post after every game</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Daily player spotlight tied to that game's best performance. Show the Basketball Scout AI / The Atlas profile.</div></div><div class="act-hook">"We scouted [player] before the season started. Here's what the data showed — and here's why it checks out tonight."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Brand awareness · content volume spike · peak engagement window</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">NBA Summer League — Jul 9–19</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">TikTok / Instagram / X — live from Vegas</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Daily breakout player spotlights. Behind-the-scenes. On-court footage. Basketball Scout AI / The Atlas player profile reveals.</div></div><div class="act-hook">"Day 3 of Summer League. Here's the one name nobody is talking about yet — but they will be by Day 10." Link to Basketball Scout AI / The Atlas profile.</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Event-driven content surge · player outreach activation · brand credibility at peak moment</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-med">Medium</span><span class="badge b-social">Social</span><span class="act-event">International free agency — Jun–Aug</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">LinkedIn / X / Instagram</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">"Where do pro players go in the off-season?" infographic. Season stacking explainer. League start date map.</div></div><div class="act-hook">"From NBA to EuroLeague to China to Australia — here's how pro players map their career across a full year. Basketball Scout AI / The Atlas tracks all of it."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Brand education · international market awareness · agent audience</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">NBA season tip-off — October</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">All platforms</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Season preview series. Team-by-team roster breakdowns. "X sleeper players to watch this season" via Basketball Scout AI / The Atlas data.</div></div><div class="act-hook">"New season. Same goal: find the next Nikola Jokić before everyone else does. Basketball Scout AI / The Atlas is how you do that."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Season reset · content calendar restart · major engagement spike</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High</span><span class="badge b-social">Social</span><span class="act-event">March Madness — March 2027</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">All platforms — post every day</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">Breakout player Basketball Scout AI / The Atlas profiles after every big game. Bracket analytics. "Who was the real hero of that game?"</div></div><div class="act-hook">"The kid who just carried [school] to the Sweet 16 has 4 teammates who could start professionally in Europe. Here they are."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">Peak annual content moment · brand awareness · coach and agent audience at peak attention</div></div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-med">Medium</span><span class="badge b-social">Social</span><span class="act-event">BAL Finals — May 22–31</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Platform</div><div class="act-val">Instagram / TikTok</div></div><div class="act-field"><div class="act-lbl">Content idea</div><div class="act-val">African basketball spotlight. BAL finals coverage. Talent pipeline story for new audience.</div></div><div class="act-hook">"African basketball is growing faster than any league on earth. Here are 5 players from the BAL finals who will be on your radar in 3 years."</div><div class="act-field"><div class="act-lbl">Goal</div><div class="act-val">International brand awareness · new audience segment · differentiation from US-only competitors</div></div></div></div>
+</div>
+
+<!-- TAB 8: SALES OUTREACH -->
+<div id="tab-outreach" class="section">
+  <div class="section-note">Timing your outreach to the basketball calendar dramatically increases open rates. Reach players when their season just ended. Reach coaches when the portal just opened. Reach agents during free agency week. Never reach out cold when you can reach out at the right moment.</div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">NCAA transfer portal opens — Apr 7</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">All D1 college coaches (head + assistants)</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">Email blast + DM to coaching staffs. Offer free Basketball Scout AI / The Atlas trial. "Find My Transfer" as the hook.</div></div><div class="act-hook">"Portal is live. Our tool shows you exactly which available players fit your system — searchable by role, position, stats, and fit. Want a look?"</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">Season ends — player outreach (Jun–Aug)</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">Professional players + agents (Europe, Australia, LATAM)</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">DM players on Instagram within 72 hours of league finale. Email agents. Basketball Scout AI / The Atlas demo link as the hook.</div></div><div class="act-hook">"Your season just ended. The best players already know where they're going next. We can show you your best-fit options in under 5 minutes."</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-event">Event</span><span class="act-event">NBA Summer League — Jul 9–19 (Vegas)</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">Scouts, agents, coaches, executives — in person at Thomas &amp; Mack</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">Pre-schedule 20+ meetings before arriving. Demo at exposure camps. SMWW conference presence. Activate everything.</div></div><div class="act-hook">"30 teams, 500 players, 10 days. We're making it easier to track the players that matter — come see it in person."</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">NBA Draft Combine — May 10–17</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">Agents, scouts, front offices</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">Email agents with combine invitee client lists. LinkedIn thread on combine standouts using Basketball Scout AI / The Atlas data.</div></div><div class="act-hook">"We have pre-combine Basketball Scout AI / The Atlas profiles on every player in Chicago this week. Want a look before the rest of the market catches up?"</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">International free agency — Jun 30–Aug 31</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">European clubs, LATAM teams, international coaches</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">Cold email to European/LATAM club contacts. LinkedIn outreach to European coaching staffs.</div></div><div class="act-hook">"Your import spots are open. Basketball Scout AI / The Atlas has 50,000+ players searchable by league, position, salary range, and fit. Let us find your next import in 10 minutes."</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">March Madness — tournament weeks</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">College coaches (D1, D2, D3) — portal is 2 weeks away</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">LinkedIn + email to coaching networks. Live portal + Basketball Scout AI / The Atlas content to prime the pump before portal opens.</div></div><div class="act-hook">"[Player] just had 30 points in the Sweet 16. We have his full Basketball Scout AI / The Atlas profile — and 10 players just like him who will be in the portal in 2 weeks."</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-med">Medium priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">EuroLeague Final Four — May 22–24</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">European club coaches, GMs, agents</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">DM European club contacts during Final Four week. LinkedIn post. Partner with European basketball media.</div></div><div class="act-hook">"The best players in Europe are on one floor this weekend. We have all of them — and 50,000 more — on one platform."</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-med">Medium priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">CBA China opens — September (1 month before)</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">Players and agents seeking China deals</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">Email blast to agents with CBA market profiles. Player outreach for season stacking use case.</div></div><div class="act-hook">"CBA import spots are filling fast. Basketball Scout AI / The Atlas can show you which Chinese clubs are the right fit based on your game, salary expectations, and timeline."</div></div></div>
+  <div class="act-card"><div class="act-header"><span class="badge b-high">High priority</span><span class="badge b-outreach">Outreach</span><span class="act-event">NCAA early signing period — Nov 12–19</span></div><div class="act-body"><div class="act-field"><div class="act-lbl">Target</div><div class="act-val">College coaches at all levels (D1 / D2 / D3 / NAIA)</div></div><div class="act-field"><div class="act-lbl">Action</div><div class="act-val">Email blast to coaching networks 1 week before (Nov 5). LinkedIn campaign targeting college coaches.</div></div><div class="act-hook">"Recruiting class still taking shape? Basketball Scout AI / The Atlas can show you which uncommitted players in the Class of 2027 fit your system. Free to search, right now."</div></div></div>
+</div>
+
+<!-- TAB 9: PRIORITIES -->
+<div id="tab-priorities" class="section">
+  <div class="priority-block">
+    <div class="priority-block-title immediate">Immediate — now through July 19, 2026</div>
+    <div class="priority-items">
+      <div class="priority-item"><div class="priority-num">1</div><div>NCAA Transfer Portal (Apr 7–21): Launch "Find My Transfer" content + email every D1 program. Best window of the year for college market activation.</div></div>
+      <div class="priority-item"><div class="priority-num">2</div><div>NBA Draft Combine (May 10–17): Basketball Scout AI / The Atlas profiles on all 73 combine invites. "Combine doesn't tell the whole story" credibility content push.</div></div>
+      <div class="priority-item"><div class="priority-num">3</div><div>NBA Draft Lottery (May 10): "What each lottery team needs" graphic — highest viral potential of the year. Post before and immediately after the lottery.</div></div>
+      <div class="priority-item"><div class="priority-num">4</div><div>EuroLeague Final Four (May 22–24, Athens): Post every game. DM European coaches and agents. Daily player spotlights. Show Basketball Scout AI / The Atlas covers the global game.</div></div>
+      <div class="priority-item"><div class="priority-num">5</div><div>BAL Finals (May 22–31): African basketball content series. New audience, underserved market, growing fast. Differentiation from US-only competitors.</div></div>
+      <div class="priority-item"><div class="priority-num">6</div><div>NBA Finals (Jun 3–19): Daily player spotlight series tied to game performance. Every night is a content opportunity.</div></div>
+      <div class="priority-item"><div class="priority-num">7</div><div>International Free Agency (Jun–Aug): Season stacking guide. Player-to-league fit tool push. Outreach to players within 72 hours of their season ending.</div></div>
+      <div class="priority-item"><div class="priority-num">8</div><div>NBA Draft (Jun 23–24): Draft class comparisons. Undrafted player spotlights — "here's where they should play next."</div></div>
+      <div class="priority-item"><div class="priority-num">9</div><div>NBA Free Agency (Jun 30–Jul 6): Rapid-fire signing tracker content. Team-need analysis. Biggest social media week for basketball outside the Finals.</div></div>
+      <div class="priority-item"><div class="priority-num">10</div><div>NBA Summer League Vegas (Jul 9–19): ALL HANDS. In-person presence. Pre-schedule 20+ meetings. Demo at exposure camps (Hart Sports Jul 13–15, Coast2Coast, HoopTicket). This is the launch moment.</div></div>
+    </div>
+  </div>
+  <div class="priority-block">
+    <div class="priority-block-title short">Short-term — August through November 2026</div>
+    <div class="priority-items">
+      <div class="priority-item"><div class="priority-num">1</div><div>International league openings (Sep–Oct): Team preview series for every major league in Basketball Scout AI / The Atlas. Content calendar reset for new season.</div></div>
+      <div class="priority-item"><div class="priority-num">2</div><div>CBA China opens (Oct): Import player tracker. Agents and season-stacking players need this — it's an underserved market.</div></div>
+      <div class="priority-item"><div class="priority-num">3</div><div>NBA season tip-off (Oct 20): New season content calendar launch. Team preview series. Biggest regular-season engagement moment.</div></div>
+      <div class="priority-item"><div class="priority-num">4</div><div>FIBA WC qualifiers — November window (Nov 13–24): National team tracker. Which leagues pause. Import vs. FIBA-eligible player distinction — content play for clubs.</div></div>
+      <div class="priority-item"><div class="priority-num">5</div><div>Early signing period (Nov 12–19): Recruiting class content. Program-fit tool campaign. Email every coaching staff 1 week before.</div></div>
+    </div>
+  </div>
+  <div class="priority-block">
+    <div class="priority-block-title short" style="background:#F0A50022;color:#F0C060;border-color:#F0A50044">Medium-term — December 2026 through April 2027</div>
+    <div class="priority-items">
+      <div class="priority-item"><div class="priority-num">1</div><div>March Madness (Mar 2027): Biggest content moment of the college basketball year. Budget time, build content templates in advance, post every day of the tournament.</div></div>
+      <div class="priority-item"><div class="priority-num">2</div><div>NCAA Final Four in Detroit (Apr 3–5): Consider on-the-ground presence. Same blueprint as Vegas but smaller scale.</div></div>
+      <div class="priority-item"><div class="priority-num">3</div><div>Transfer Portal Spring 2027 (Apr 7–21): Run the same playbook as April 2026, but with a stronger product and more name recognition behind it.</div></div>
+      <div class="priority-item"><div class="priority-num">4</div><div>FIBA WC qualifiers — Final window (Feb 2027): World Cup qualification drama content. Who punched their ticket to Qatar?</div></div>
+    </div>
+  </div>
+  <div class="priority-block">
+    <div class="priority-block-title future">Future product features — build into Basketball Scout AI / The Atlas</div>
+    <div class="priority-items">
+      <div class="priority-item"><div class="priority-num">1</div><div>Basketball World Calendar as a live Basketball Scout AI / The Atlas feature: League start/end dates, playoff schedules, and FIBA windows embedded in every player's profile. No competitor offers this.</div></div>
+      <div class="priority-item"><div class="priority-num">2</div><div>"Season Stacking Finder": Show players which leagues have open spots when their current season ends, based on exact start dates and import availability.</div></div>
+      <div class="priority-item"><div class="priority-num">3</div><div>Live transfer portal tracker: Coaches see which players entered the portal today, filter by position and fit, and contact directly through Basketball Scout AI / The Atlas.</div></div>
+      <div class="priority-item"><div class="priority-num">4</div><div>FIBA window tracker: Show which leagues pause when national team qualifiers interrupt the calendar, and flag which players are under national team release clauses.</div></div>
+      <div class="priority-item"><div class="priority-num">5</div><div>Recruit for Thomas: Hire a basketball-first social media person (intern or contractor) who feeds Thomas the weekly event direction from this calendar. Thomas handles production. Basketball person handles the intelligence.</div></div>
+    </div>
+  </div>
+  <div class="priority-block">
+    <div class="priority-block-title future" style="background:rgba(255,255,255,0.05);color:#B0C8E0;border-color:rgba(255,255,255,0.15)">Ongoing maintenance — update this calendar quarterly</div>
+    <div class="priority-items">
+      <div class="priority-item"><div class="priority-num">1</div><div>Check official league websites for exact season start dates as they're announced (EuroLeague, CBA, NBL, B.League publish by August each year).</div></div>
+      <div class="priority-item"><div class="priority-num">2</div><div>Monitor FIBA.basketball for qualifier window dates — these shift annually based on the competition cycle.</div></div>
+      <div class="priority-item"><div class="priority-num">3</div><div>Track NBA key dates page (nba.com/news/key-dates) — official source for combine, lottery, draft, free agency, and training camp dates.</div></div>
+      <div class="priority-item"><div class="priority-num">4</div><div>Follow EuroLeague Final Four host city announcements — typically announced 18+ months in advance.</div></div>
+      <div class="priority-item"><div class="priority-num">5</div><div>Watch for NCAA rule changes — transfer portal windows and signing periods have changed multiple times in recent years and will continue to evolve.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Basketball Scout AI &nbsp;/&nbsp; The Atlas &nbsp;·&nbsp; basketballscoutai.com &nbsp;·&nbsp; Internal strategic tool — May 2026 &nbsp;·&nbsp; Not for external distribution
+</div>
+
+</div>
+
+<script>
+function switchTab(name, e) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  var sec = document.getElementById('tab-' + name);
+  if (sec) sec.classList.add('active');
+  if (e && e.currentTarget) e.currentTarget.classList.add('active');
+}
+function toggleMonth(header) {
+  var body = header.nextElementSibling;
+  var arrow = header.querySelector('.month-arrow');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
